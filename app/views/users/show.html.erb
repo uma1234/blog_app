@@ -1,0 +1,7 @@
+<h1><%= @user.name %></h1>
+<p>Comments:</p>
+<ul>
+  <% @user.comments.each do |comment| %>
+    <li><%= comment.content %> on "<%= comment.article.title %>"</li>
+  <% end %>
+</ul>

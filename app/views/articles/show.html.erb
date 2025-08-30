@@ -1,0 +1,31 @@
+<h1><%= @article.title %></h1>
+<p><%= @article.content %></p>
+
+<!-- Status and Publish/Unpublish Button -->
+<p>
+  <strong>Status:</strong>
+  <%= @article.published? ? "Published" : "Unpublished" %>
+</p>
+
+<% if @article.published? %>
+  <%= button_to "Unpublish", unpublish_article_path(@article), method: :patch, class: "btn btn-warning" %>
+<% else %>
+  <%= button_to "Publish", publish_article_path(@article), method: :patch, class: "btn btn-success" %>
+<% end %>
+
+<hr>
+
+<h2>Comments</h2>
+<% @comments.each do |comment| %>
+  <p><strong><%= comment.user.name %>:</strong> <%= comment.content %></p>
+<% end %>
+
+<% if session[:user_id] %>
+  <%= form_with model: [@article, Comment.new], local: true do |form| %>
+    <%= form.text_area :content, rows: 3 %><br>
+    <%= form.submit "Post Comment", class: "btn btn-primary" %>
+    <%= link_to "Back to articles", articles_path, class: "btn btn-secondary" %>
+  <% end %>
+<% else %>
+  <p>You must be logged in to comment.</p>
+<% end %>
